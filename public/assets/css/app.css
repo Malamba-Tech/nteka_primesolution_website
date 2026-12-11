@@ -1,0 +1,67 @@
+/* Painel N'teka Prime Solution — complementos ao Bootstrap 5.3 */
+:root {
+    --app-ink: #1c2733;
+    --app-sidebar: #16324a;
+    --app-sidebar-text: #c9d6e2;
+    --app-accent: #1f7a6d;
+    --app-surface: #f3f5f7;
+    --app-line: #dfe4ea;
+    --bs-primary: #1f7a6d;
+    --bs-primary-rgb: 31, 122, 109;
+    --bs-link-color: #1f7a6d;
+    --bs-link-hover-color: #165c52;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--app-accent);
+    --bs-btn-border-color: var(--app-accent);
+    --bs-btn-hover-bg: #165c52;
+    --bs-btn-hover-border-color: #165c52;
+    --bs-btn-active-bg: #124a42;
+    --bs-btn-active-border-color: #124a42;
+}
+.pagination { --bs-pagination-active-bg: var(--app-accent); --bs-pagination-active-border-color: var(--app-accent); --bs-pagination-color: var(--app-accent); }
+
+body { color: var(--app-ink); background: var(--app-surface); }
+:focus-visible { outline: 2px solid var(--app-accent); outline-offset: 2px; }
+
+/* Estrutura */
+.admin-shell { display: flex; min-height: 100vh; }
+.admin-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.content { padding: 1.5rem; }
+@media (min-width: 992px) { .content { padding: 2rem 2.5rem; } }
+
+/* Menu lateral */
+.sidebar { background: var(--app-sidebar); color: var(--app-sidebar-text); }
+@media (min-width: 992px) { .sidebar { width: 250px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; } }
+.sidebar-brand { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 1.25rem 1rem; }
+.sidebar-brand a { color: #fff; font-weight: 600; text-decoration: none; font-size: 1.05rem; }
+.sidebar-nav { display: flex; flex-direction: column; padding: 0 .75rem 1rem; gap: 2px; }
+.sidebar-group { margin: 1.25rem .75rem .4rem; font-size: .8rem; color: #8fa6bb; }
+.sidebar-nav a { display: flex; align-items: center; gap: .65rem; padding: .55rem .75rem; border-radius: 6px; color: var(--app-sidebar-text); text-decoration: none; }
+.sidebar-nav a:hover { background: rgba(255, 255, 255, .06); color: #fff; }
+.sidebar-nav a.active { background: rgba(255, 255, 255, .1); color: #fff; box-shadow: inset 3px 0 0 #4fc1ae; }
+
+/* Barra superior */
+.topbar { display: flex; align-items: center; gap: .75rem; padding: .75rem 1.5rem; background: #fff; border-bottom: 1px solid var(--app-line); }
+.topbar-title { font-size: 1.1rem; font-weight: 600; margin: 0; }
+.user-menu { display: flex; align-items: center; gap: .5rem; color: var(--app-ink); text-decoration: none; }
+.avatar { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--app-accent); color: #fff; font-weight: 600; font-size: .85rem; }
+
+/* Painel */
+.welcome { margin-bottom: 1.75rem; }
+.shortcut { display: flex; flex-direction: column; gap: .25rem; height: 100%; padding: 1.25rem; background: #fff; border: 1px solid var(--app-line); border-radius: 8px; color: var(--app-ink); text-decoration: none; }
+.shortcut:hover { border-color: var(--app-accent); }
+.shortcut .bi { font-size: 1.4rem; color: var(--app-accent); margin-bottom: .35rem; }
+.shortcut-title { font-weight: 600; }
+.shortcut-text { font-size: .875rem; color: #5b6b7a; }
+
+/* Blocos de conteúdo (tabelas, formulários) */
+.panel { background: #fff; border: 1px solid var(--app-line); border-radius: 8px; padding: 1.25rem; }
+.table > :not(caption) > * > * { padding: .7rem .75rem; }
+
+/* Login e erros */
+.auth-wrapper { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; }
+.auth-brand { font-weight: 600; font-size: 1.15rem; color: var(--app-sidebar); margin-bottom: 1rem; }
+.auth-card { width: 100%; max-width: 400px; background: #fff; border: 1px solid var(--app-line); border-radius: 10px; padding: 2rem; }
+.error-code { font-size: 3.5rem; font-weight: 700; color: var(--app-sidebar); line-height: 1; margin-bottom: .75rem; }

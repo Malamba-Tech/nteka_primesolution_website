@@ -1,0 +1,6 @@
+# Usado apenas quando o projecto corre numa subpasta (ex.: XAMPP em htdocs/nteka-prime).
+# Encaminha tudo para public/, impedindo o acesso directo a app/, config/, database/, etc.
+# Em produção, apontar o DocumentRoot para a pasta public/.
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(.*)$ public/$1 [L]

@@ -1,0 +1,7 @@
+Options -Indexes
+RewriteEngine On
+
+# Ficheiros e pastas reais (CSS, JS, imagens) são servidos directamente
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
