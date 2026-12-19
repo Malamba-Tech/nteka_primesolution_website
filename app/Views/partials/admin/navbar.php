@@ -53,6 +53,7 @@ $email = $authUser['email'] ?? '';
                             <small><?= e($email) ?></small>
                         </p>
                     </li>
+                    <li><a class="dropdown-item" href="<?= url('/account/change-password') ?>"><i class="bi bi-key me-2"></i>Alterar palavra-passe</a></li>
                     <li class="user-footer">
                         <form method="post" action="<?= url('/logout') ?>">
                             <?= csrf_field() ?>

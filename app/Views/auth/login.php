@@ -20,6 +20,8 @@
         <input type="password" id="password" name="password" class="form-control <?= invalid('password') ?>"
                autocomplete="current-password" required>
         <div class="invalid-feedback"><?= e(error('password')) ?></div>
+            <p class="text-end mb-4"><a href="<?= url('/forgot-password') ?>">Esqueci-me da palavra-passe</a></p>
+
     </div>
 
     <button type="submit" class="btn btn-primary w-100">Entrar</button>

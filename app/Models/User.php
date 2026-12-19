@@ -5,7 +5,10 @@ namespace App\Models;
 
 use App\Core\Model;
 
-/** Utilizadores. Nenhum método devolve a palavra-passe ou o hash (RF03). */
+/**
+ * Utilizadores. Nenhum método de consulta devolve a palavra-passe ou o hash (RF03),
+ * excepto findForAuthentication() e getPasswordHash(), reservados ao Módulo 02 (Autenticação).
+ */
 final class User extends Model
 {
     private const COLUMNS = 'u.id, u.name, u.email, u.phone, u.status, u.is_primary_admin, u.last_login_at, u.created_at, u.updated_at';
@@ -152,5 +155,50 @@ final class User extends Model
         $stmt = $this->db->prepare($sql);
         $stmt->execute([':exclude' => $excludeUserId]);
         return count(array_unique($stmt->fetchAll(\PDO::FETCH_COLUMN)));
+    }
+
+    // ------------------------------------------------------------------ Módulo 02: Autenticação
+
+    /**
+     * Conta para validar credenciais no login (inclui o hash). Usar APENAS no processo de autenticação;
+     * nunca passar este resultado a Views.
+     */
+    public function findForAuthentication(string $email): ?array
+    {
+        $stmt = $this->db->prepare(
+            'SELECT id, name, email, password, status FROM users WHERE email = :email LIMIT 1'
+        );
+        $stmt->execute([':email' => mb_strtolower(trim($email))]);
+        return $stmt->fetch() ?: null;
+    }
+
+    /** Hash actual (para confirmar a palavra-passe actual ao alterá-la). */
+    public function getPasswordHash(int $id): ?string
+    {
+        $stmt = $this->db->prepare('SELECT password FROM users WHERE id = :id');
+        $stmt->execute([':id' => $id]);
+        $hash = $stmt->fetchColumn();
+        return $hash === false ? null : (string) $hash;
+    }
+
+    /** Guarda um hash JÁ calculado com password_hash() (RN12). */
+    public function updatePassword(int $id, string $passwordHash): void
+    {
+        $this->db->prepare('UPDATE users SET password = :password WHERE id = :id')
+            ->execute([':password' => $passwordHash, ':id' => $id]);
+    }
+
+    public function updateLastLogin(int $id): void
+    {
+        $this->db->prepare('UPDATE users SET last_login_at = NOW() WHERE id = :id')->execute([':id' => $id]);
+    }
+
+    /** 'active' | 'inactive' | null (conta inexistente). */
+    public function getStatus(int $id): ?string
+    {
+        $stmt = $this->db->prepare('SELECT status FROM users WHERE id = :id');
+        $stmt->execute([':id' => $id]);
+        $status = $stmt->fetchColumn();
+        return $status === false ? null : (string) $status;
     }
 }

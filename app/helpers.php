@@ -6,16 +6,30 @@ use App\Core\Csrf;
 use App\Core\Session;
 use App\Core\View;
 
-/** Lê configuração: config('app.name'), config('database') */
+/**
+ * Lê configuração: config('app.name'), config('database'), e chaves aninhadas
+ * como config('security.login.max_attempts'). Devolve $default se a chave não existir.
+ */
 function config(string $key, mixed $default = null): mixed
 {
     static $cache = [];
-    [$file, $item] = array_pad(explode('.', $key, 2), 2, null);
+
+    $segments = explode('.', $key);
+    $file = array_shift($segments);
+
     if (!array_key_exists($file, $cache)) {
         $path = BASE_PATH . "/config/{$file}.php";
         $cache[$file] = is_file($path) ? require $path : [];
     }
-    return $item === null ? $cache[$file] : ($cache[$file][$item] ?? $default);
+
+    $value = $cache[$file];
+    foreach ($segments as $segment) {
+        if (!is_array($value) || !array_key_exists($segment, $value)) {
+            return $default;
+        }
+        $value = $value[$segment];
+    }
+    return $value ?? $default;
 }
 
 /** Escapa texto para HTML (usar sempre nas Views). */
@@ -45,6 +59,7 @@ function current_path(): string
     }
     return '/' . trim(rawurldecode($path), '/');
 }
+
 
 /** Classe "active" para o menu. */
 function active(string $prefix, bool $exact = false): string
@@ -112,14 +127,34 @@ function can(string $permission): bool
     return Auth::can($permission);
 }
 if (!function_exists('is_active')) {
-    /** Verdadeiro se o URL actual coincide com $path (exacto) ou começa por ele. */
+    /**
+     * Verifica se o URL actual corresponde ao caminho dado.
+     *
+     * @param string $path    Caminho, ex.: '/admin/users'
+     * @param bool   $prefix  true  = activo também em subrotas (/admin/users/5/edit)
+     *                        false = só quando o caminho for exactamente igual
+     */
     function is_active(string $path, bool $prefix = true): bool
     {
-        $current = rtrim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH), '/') ?: '/';
-        $target  = rtrim(parse_url(url($path), PHP_URL_PATH), '/') ?: '/';
-        return $prefix ? str_starts_with($current, $target) : $current === $target;
+        $current = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+
+        // Se a app estiver numa subpasta (ex.: /nteka-prime/public), remove-a
+        $base = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? ''), '/\\');
+        if ($base !== '' && str_starts_with($current, $base)) {
+            $current = substr($current, strlen($base)) ?: '/';
+        }
+
+        $current = rtrim($current, '/') ?: '/';
+        $path    = rtrim($path, '/') ?: '/';
+
+        if (!$prefix) {
+            return $current === $path;
+        }
+
+        return $current === $path || str_starts_with($current, $path . '/');
     }
 }
+
 /** Formata datas da base de dados para dd/mm/aaaa hh:mm */
 function format_datetime(?string $value, string $format = 'd/m/Y H:i'): string
 {

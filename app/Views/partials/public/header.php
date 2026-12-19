@@ -11,6 +11,7 @@
         <li><a href="<?= url('/') ?>#about">Sobre Nós</a></li>
         <li><a href="<?= url('/') ?>#services">Serviços</a></li>
         <li><a href="<?= url('/') ?>#portfolio">Portfólio</a></li>
+        <li><a href="<?= url('/login') ?>">Entrar</a></li>
         <!-- Produtos, Testemunhos e Contacto entram com os módulos M05, M08 e M07 -->
       </ul>
       <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>

@@ -7,7 +7,9 @@ use App\Core\Auth;
 use App\Core\Controller;
 use App\Core\Database;
 use App\Models\ActivityLog;
+use App\Models\AuditLog;
 use App\Models\Role;
+use App\Models\Session as SessionModel;
 use App\Models\User;
 use DomainException;
 use PDOException;
@@ -291,13 +293,18 @@ final class UserController extends Controller
                     throw new DomainException('Tem de existir pelo menos um administrador activo. Esta conta não pode ser desactivada.');
                 }
                 $this->users->updateStatus($id, 'inactive');
-                $this->log->record(Auth::id(), 'user.deactivated', 'user', $id);
+
+                // DV08: as sessões activas da conta terminam de imediato.
+                $revoked = (new SessionModel())->revokeAllForUser($id, SessionModel::REASON_ACCOUNT_DEACTIVATED);
+                $this->log->record(Auth::id(), 'user.deactivated', 'user', $id, ['sessions_revoked' => $revoked]);
+                (new AuditLog())->record($id, AuditLog::SESSION_REVOKED, 'Sessões revogadas: conta desactivada', [
+                    'reason' => SessionModel::REASON_ACCOUNT_DEACTIVATED, 'sessions_revoked' => $revoked, 'by_user_id' => Auth::id(),
+                ]);
             });
         } catch (DomainException $e) {
             $this->redirect($back, 'error', $e->getMessage());
         }
 
-        // A sessão do utilizador termina no pedido seguinte: o Auth verifica o estado em cada pedido.
         $this->redirect($back, 'success', "A conta de {$user['name']} foi desactivada.");
     }
 

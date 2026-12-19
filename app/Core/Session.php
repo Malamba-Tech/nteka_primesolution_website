@@ -18,6 +18,21 @@ final class Session
         }
         ini_set('session.use_strict_mode', '1');
         ini_set('session.use_only_cookies', '1');
+
+        // Os ficheiros de sessão PHP têm de durar pelo menos tanto como a política de sessões (DV03/DV04);
+        // com o valor por omissão (24 min) a sessão cairia antes dos 30 min de inactividade.
+        // Pasta própria, para a limpeza do sistema não as apagar antes do tempo.
+        $dir = BASE_PATH . '/storage/sessions';
+        if (!is_dir($dir)) {
+            @mkdir($dir, 0700, true);
+        }
+        if (is_dir($dir) && is_writable($dir)) {
+            ini_set('session.save_path', $dir);
+        }
+        $minutes = max((int) config('security.session.lifetime_minutes', 480), (int) config('security.session.idle_timeout_minutes', 30));
+        ini_set('session.gc_maxlifetime', (string) ($minutes * 60 + 3600));
+        ini_set('session.gc_probability', '1');
+        ini_set('session.gc_divisor', '100');
         session_name((string) config('app.session_name', 'app_session'));
         session_set_cookie_params([
             'lifetime' => 0,
