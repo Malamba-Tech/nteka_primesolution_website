@@ -8,7 +8,7 @@ Estrutura base (PHP OO + MVC + PDO + MySQL + Bootstrap 5) e Módulo 01: Gestão 
 - Apache com `mod_rewrite` (ou Nginx a apontar para `public/`)
 
 ## Estrutura
-```
+
 nteka-prime/
 ├── app/
 │   ├── Controllers/   AuthController, DashboardController (+ User, Role, Permission, ActivityLog)
@@ -22,7 +22,7 @@ nteka-prime/
 ├── public/            index.php (front controller), .htaccess, assets/
 ├── routes/            web.php (login/painel), admin.php (Módulo 01)
 └── storage/logs/
-```
+
 
 ## Instalação
 1. Criar a base de dados:  `CREATE DATABASE nteka_prime CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`
@@ -46,22 +46,3 @@ Em produção: `APP_DEBUG=false` e o DocumentRoot a apontar para `public/`.
 
 ## Próximos passos
 Models (User, Role, Permission, ActivityLog) → Controllers do Módulo 01 → Views → Testes.
-
-## Módulo administrativo integrado (V2)
-
-Foi integrado o módulo de gestão administrativa inspirado no Prime Solution:
-
-- Gestão de utilizadores (criar, consultar, editar, activar/desactivar, atribuir perfil).
-- Gestão de perfis (criar, editar, activar/desactivar e sincronizar permissões).
-- Consulta de permissões e histórico de actividades.
-- Dashboard com contagens reais, respeitando as permissões do utilizador.
-
-### Instalação/actualização
-
-1. Faça uma cópia de segurança da base de dados e dos ficheiros.
-2. Importe `database/nteka_prime.sql` numa base de dados MySQL/MariaDB nova, ou mantenha a base existente se já tiver estas tabelas.
-3. Configure `config/database.php` e `config/app.php`.
-4. Configure o document root do servidor para a pasta `public/`.
-5. Garanta permissões de escrita apenas nas pastas necessárias em `storage/`.
-
-As rotas administrativas estão em `routes/admin.php`. Todos os formulários POST usam CSRF e as rotas exigem as permissões declaradas.

@@ -65,3 +65,95 @@ body { color: var(--app-ink); background: var(--app-surface); }
 .auth-brand { font-weight: 600; font-size: 1.15rem; color: var(--app-sidebar); margin-bottom: 1rem; }
 .auth-card { width: 100%; max-width: 400px; background: #fff; border: 1px solid var(--app-line); border-radius: 10px; padding: 2rem; }
 .error-code { font-size: 3.5rem; font-weight: 700; color: var(--app-sidebar); line-height: 1; margin-bottom: .75rem; }
+
+
+
+/* =========================================
+   EQUIPA - DESIGN CIRCULAR
+========================================= */
+
+.team-circle-card {
+    text-align: center;
+    padding: 12px 10px 20px;
+    height: 100%;
+    transition: transform .3s ease;
+}
+
+.team-circle-card:hover {
+    transform: translateY(-7px);
+}
+
+.team-circle-photo {
+    width: 180px;
+    height: 180px;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative;
+    background: #eef1f5;
+    border: 5px solid #fff;
+    box-shadow: 0 5px 22px rgba(0, 0, 0, .10);
+    outline: 1px solid rgba(0, 0, 0, .07);
+}
+
+.team-circle-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform .45s ease;
+}
+
+.team-circle-card:hover .team-circle-photo img {
+    transform: scale(1.08);
+}
+
+.team-circle-initials {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #173b65, #2879a8);
+    color: #fff;
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.team-circle-info h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #263447;
+    margin-bottom: 7px;
+}
+
+.team-circle-info span {
+    display: inline-block;
+    color: #718096;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+@media (max-width: 576px) {
+    .team-circle-photo {
+        width: 125px;
+        height: 125px;
+    }
+
+    .team-circle-initials {
+        font-size: 34px;
+    }
+
+    .team-circle-info h3 {
+        font-size: 15px;
+    }
+
+    .team-circle-info span {
+        font-size: 12px;
+    }
+}

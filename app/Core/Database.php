@@ -25,4 +25,24 @@ final class Database
         }
         return self::$pdo;
     }
+
+    /**
+     * Executa $callback dentro de uma transacção (commit se terminar bem, rollback se lançar excepção).
+     * Os Models partilham esta mesma ligação, por isso participam na transacção.
+     */
+    public static function transaction(callable $callback): mixed
+    {
+        $pdo = self::connection();
+        $pdo->beginTransaction();
+        try {
+            $result = $callback();
+            $pdo->commit();
+            return $result;
+        } catch (\Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            throw $e;
+        }
+    }
 }

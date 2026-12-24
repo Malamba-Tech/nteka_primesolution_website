@@ -60,6 +60,19 @@
                     </a>
                 </li>
                 <?php endif; ?>
+                
+                <?php if (can('institutional.consultar') || can('team.consultar')): ?>
+                <li class="nav-item <?= (is_active('/admin/institutional') || is_active('/admin/team')) ? 'menu-open' : '' ?>">
+                    <a href="#" class="nav-link <?= (is_active('/admin/institutional') || is_active('/admin/team')) ? 'active' : '' ?>">
+                        <i class="nav-icon bi bi-building"></i><p>Institucional <i class="nav-arrow bi bi-chevron-right"></i></p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <?php if (can('institutional.consultar')): ?><li class="nav-item"><a href="<?= url('/admin/institutional') ?>" class="nav-link <?= is_active('/admin/institutional') ? 'active' : '' ?>"><i class="nav-icon bi bi-circle"></i><p>Sobre a Empresa</p></a></li><?php endif; ?>
+                        <?php if (can('team.consultar')): ?><li class="nav-item"><a href="<?= url('/admin/team') ?>" class="nav-link <?= is_active('/admin/team') ? 'active' : '' ?>"><i class="nav-icon bi bi-circle"></i><p>Equipa</p></a></li><?php endif; ?>
+                    </ul>
+                </li>
+                <?php endif; ?>
+
 
                 <!-- Os restantes módulos (M03 a M11) entram aqui, cada um com o seu can() -->
             </ul>
